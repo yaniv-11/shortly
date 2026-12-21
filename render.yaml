@@ -1,0 +1,21 @@
+databases:
+  - name: shortly-db
+    plan: free
+    databaseName: shortly
+    user: shortly
+
+services:
+  - type: web
+    name: shortly
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: shortly-db
+          property: connectionString
+      - key: BASE_URL
+        sync: false

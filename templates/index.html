@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shortly - URL Shortener</title>
+    <meta name="description" content="Create a short, memorable link in seconds.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Shortly home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>Shortly</span>
+        </a>
+      </nav>
+
+      <section class="hero">
+        <p class="eyebrow">Simple URL shortener</p>
+        <h1>Make links easy to share.</h1>
+        <p class="subtitle">Paste a long URL below and get a clean link in seconds.</p>
+
+        <form id="shortener-form" class="card" novalidate>
+          <label for="destination">Destination URL</label>
+          <div class="form-row">
+            <input
+              id="destination"
+              name="destination"
+              type="url"
+              placeholder="https://example.com/your-long-link"
+              autocomplete="url"
+              required
+            >
+            <button id="submit-button" type="submit">Shorten</button>
+          </div>
+
+          <details>
+            <summary>Advanced option</summary>
+            <div class="custom-field">
+              <label for="custom-code">Custom code</label>
+              <div class="prefix-field">
+                <span id="domain-prefix">short.ly/</span>
+                <input
+                  id="custom-code"
+                  name="custom-code"
+                  placeholder="your-code"
+                  pattern="[A-Za-z0-9_-]{3,32}"
+                  minlength="3"
+                  maxlength="32"
+                >
+              </div>
+            </div>
+          </details>
+        </form>
+
+        <div id="result" class="result" hidden aria-live="polite">
+          <div>
+            <span class="result-label">Your short link</span>
+            <a id="short-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <button id="copy-button" type="button">Copy</button>
+        </div>
+
+        <p id="message" class="message" role="alert" hidden></p>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
