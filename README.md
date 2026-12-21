@@ -4,6 +4,10 @@ Shortly is a simple URL shortener built with FastAPI, SQLAlchemy, HTML, CSS, and
 
 The UI, API, redirects, and database can all run on Render.
 
+## System Design
+<img width="875" height="497" alt="image" src="https://github.com/user-attachments/assets/d68ff2af-7508-46c9-8318-2a2a4212c445" />
+
+
 ## Features
 
 - Generate a 7-character short code using SHA-256 and Base64 URL-safe encoding
