@@ -54,6 +54,21 @@
                 >
               </div>
             </div>
+            <div class="custom-field">
+              <label for="expires-in-hours">Expires after</label>
+              <div class="expiration-field">
+                <input
+                  id="expires-in-hours"
+                  name="expires-in-hours"
+                  type="number"
+                  min="1"
+                  max="8760"
+                  step="1"
+                  placeholder="Never"
+                >
+                <span>hours</span>
+              </div>
+            </div>
           </details>
         </form>
 
@@ -61,6 +76,7 @@
           <div>
             <span class="result-label">Your short link</span>
             <a id="short-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+            <span id="expiry-label" class="expiry-label"></span>
           </div>
           <button id="copy-button" type="button">Copy</button>
         </div>
@@ -68,6 +84,11 @@
         <p id="message" class="message" role="alert" hidden></p>
       </section>
     </main>
+    <footer class="footer">
+      <a href="https://prod.d1tzxep7t5h00a.amplifyapp.com/" target="_blank" rel="noopener noreferrer">
+        My Profile
+      </a>
+    </footer>
     <script src="/static/app.js"></script>
   </body>
 </html>
